@@ -1,0 +1,52 @@
+/* Embedded in ShaderBank: every rule is nested under .tunersheets (the Scene / card-preview wrapper in
+   index.jsx) so nothing leaks into the gallery. Original :root / html / body rules are folded into it. */
+.tunersheets {
+  color-scheme: dark;
+  --bg: #121212; --fg: rgba(255,255,255,.92); --muted: rgba(255,255,255,.55); --faint: rgba(255,255,255,.35);
+  --line: rgba(255,255,255,.1); --line-hover: rgba(255,255,255,.18);
+  --glass: #212121; --surface: rgba(255,255,255,.06); --surface-hover: rgba(255,255,255,.11);
+  --radius: 8px; --shadow: 0 8px 32px rgba(0,0,0,.5);
+  box-sizing: border-box;
+  background: var(--bg); color: var(--fg); font: 13px/1.4 -apple-system, "Geist", system-ui, sans-serif;
+* { box-sizing: border-box; }
+.app { position: relative; height: 100%; }
+button { background: var(--surface); color: var(--fg); border: 1px solid var(--line); border-radius: 6px; padding: 5px 10px; cursor: pointer; font: inherit; }
+button:hover:not(:disabled) { background: var(--surface-hover); border-color: var(--line-hover); }
+button:disabled { opacity: 0.35; cursor: default; }
+.stage { position: absolute; inset: 0; overflow: hidden; display: grid; place-items: center; }
+
+/* floating header panel, styled like a dialkit panel */
+/* top: 16px in the original; moved down to clear the gallery's back pill (16px inset, 36px tall) */
+.hud { position: fixed; top: 64px; left: 16px; z-index: 5; width: 260px; background: var(--glass); border: 1px solid var(--line); border-radius: var(--radius);
+  box-shadow: var(--shadow); backdrop-filter: blur(20px); overflow: hidden; }
+.hud-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 10px 10px 12px; border-bottom: 1px solid var(--line); }
+.hud-head h1 { font-size: 13px; font-weight: 600; margin: 0; letter-spacing: 0.02em; color: #fff; }
+.hud-body { display: grid; gap: 8px; padding: 10px 12px; }
+.hud .status { color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hud .meta { display: flex; gap: 10px; color: var(--faint); font: 11px/1.2 "Geist Mono", ui-monospace, monospace; }
+.progress { height: 3px; background: var(--surface); border-radius: 2px; overflow: hidden; }
+.progress > div { height: 100%; background: #fff; transition: width .2s; }
+
+.drop { display: grid; place-items: center; gap: 12px; width: min(720px, 80vw); height: 320px; border: 1px dashed var(--line-hover); border-radius: 12px; color: var(--muted); text-align: center; background: var(--surface); }
+.drop.over { border-color: #fff; color: #fff; }
+
+/* pager */
+.pager { position: relative; width: 100%; height: 100%; display: grid; place-items: center; overflow: hidden; padding-right: 300px;
+  background: radial-gradient(ellipse at center, #1c1c1c 0%, #0f0f0f 75%); }
+.pager-box { position: relative; }
+.pager-scale { position: absolute; left: 0; top: 0; transform-origin: top left; }
+.pager-scale.sheet { box-shadow: 0 30px 80px rgba(0,0,0,.6), 0 2px 8px rgba(0,0,0,.4); border-radius: 2px; overflow: hidden; }
+.page { position: relative; overflow: hidden; }
+.page svg { display: block; }
+.page.blank { background: #f7f7f5; }
+.pager-nav { position: absolute; bottom: 18px; left: calc(50% - 150px); transform: translateX(-50%); display: flex; gap: 12px; align-items: center;
+  padding: 6px 8px; background: var(--glass); border: 1px solid var(--line); border-radius: 999px; color: var(--muted); backdrop-filter: blur(20px); box-shadow: var(--shadow); }
+.pager-nav span { min-width: 120px; text-align: center; }
+.pager-nav button { border-radius: 999px; width: 30px; height: 30px; padding: 0; }
+.offscreen { position: fixed; left: -100000px; top: 0; }
+.hud .notice { color: var(--fg); font-size: 12px; line-height: 1.35; padding: 6px 8px; margin: 0 -4px; background: var(--surface); border-radius: 6px; }
+.hud .mode { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; margin: 10px 12px 0; padding: 2px; background: var(--surface); border-radius: 8px; }
+.hud .mode button { border: 0; background: transparent; color: var(--muted); padding: 5px 0; border-radius: 6px; }
+.hud .mode button:hover:not(.active) { color: var(--fg); background: transparent; }
+.hud .mode button.active { background: var(--surface-hover); color: #fff; }
+}
