@@ -87,10 +87,11 @@ function duneHeight(x, z, params) {
   // meet, lines fork and merge.
   const phase2 = phase1 * 1.13 + 1.7;
   const share = smoothstep(0.42, 0.58, fbm(x * 0.35 + offset + 91, z * 0.35 + 37, 2));
-  // Each ripple climbs gently and drops off sharply on its lee side.
-  const wave = (p) => Math.sin(p + 0.45 * Math.sin(p));
-  const patches = 0.55 + 0.9 * fbm(x * 0.4 + offset + 51, z * 0.4 + 9, 2);
-  const ripple = (wave(phase1) * (1 - share) + wave(phase2) * share) * ripples * patches;
+  // Soft rounded ripples that fade in and out in patches, so they read as a
+  // faint texture on the sand, not as drawn lines.
+  const patches = 0.35 + 1.3 * fbm(x * 0.6 + offset + 51, z * 0.6 + 9, 2);
+  const ripple =
+    (Math.sin(phase1) * (1 - share) + Math.sin(phase2) * share) * ripples * patches;
 
   return body + ripple;
 }

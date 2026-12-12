@@ -5,6 +5,7 @@ import Weave, * as weave from "./experiments/weave/index.jsx";
 import Cymatics, * as cymatics from "./shaders/cymatics/index.jsx";
 import Sand, * as sand from "./shaders/sand/index.jsx";
 import Jellies, * as jellies from "./shaders/jellies/index.jsx";
+import Interference, * as interference from "./shaders/interference/index.jsx";
 import TunerSheets, * as tunerSheets from "./experiments/tunersheets/index.jsx";
 
 // The home screen has two banks. ShaderBank holds shaders; CreativeBank holds
@@ -89,6 +90,16 @@ export const entries = [
     Scene: Jellies,
     Canvas: jellies.Canvas,
     config: jellies.config,
+  },
+  {
+    id: "interference",
+    bank: "shader",
+    title: "Interference",
+    credit: "hal · @HAL09999",
+    tech: "WebGL",
+    Scene: Interference,
+    Canvas: interference.Canvas,
+    config: interference.config,
   },
   {
     id: "tunersheets",

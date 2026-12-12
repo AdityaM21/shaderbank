@@ -54,7 +54,7 @@ const modes = {
 
 export const config = {
   mode: { type: "select", options: Object.keys(modes), default: "Emboss" },
-  time: { type: "select", options: Object.keys(times), default: "Night" },
+  time: { type: "select", options: Object.keys(times), default: "Dawn" },
   rebuild: { type: "action" },
   artwork: {
     text: { type: "text", default: "SAND|DUNE", placeholder: "Use | for a new line" },
@@ -73,10 +73,10 @@ export const config = {
     variation: [0.78, 0, 1, 0.01],
     rise: [0.6, 0, 1, 0.01],
     clearing: [1.95, 0, 5, 0.05],
-    ripples: [0.011, 0, 0.04, 0.0005],
-    rippleFrequency: [30, 10, 120, 1],
-    rippleFlow: [1, 0, 2, 0.01],
-    depth: [0.23, 0.05, 1, 0.01],
+    ripples: [0.005, 0, 0.04, 0.0005],
+    rippleFrequency: [61, 10, 120, 1],
+    rippleFlow: [0.93, 0, 2, 0.01],
+    depth: [0.37, 0.05, 1, 0.01],
     seed: [1, 1, 50, 1],
   },
   emboss: {
@@ -120,9 +120,9 @@ export const config = {
     sizeVariance: [0.3, 0, 0.9, 0.01],
   },
   light: {
-    azimuth: [times.Night.light.azimuth, -180, 180, 1],
-    elevation: [times.Night.light.elevation, 5, 90, 0.5],
-    ambient: [times.Night.light.ambient, 0, 0.6, 0.01],
+    azimuth: [times.Night.light.azimuth + 20, -180, 180, 1],
+    elevation: [times.Night.light.elevation - 13, 5, 90, 0.5],
+    ambient: [times.Night.light.ambient - 0.06, 0, 0.6, 0.01],
     color: times.Night.light.color,
     fill: times.Night.light.fill,
     relief: [1.6, 0.5, 8, 0.1],
